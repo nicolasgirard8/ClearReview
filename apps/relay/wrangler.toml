@@ -1,0 +1,26 @@
+name = "avisclair-relay"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+PROVIDER = "anthropic"
+MODEL = "claude-haiku-5-5"
+DAILY_QUOTA = "30"
+ANALYZE_TIMEOUT_MS = "7500"
+# Après publication de l'extension : ALLOWED_ORIGINS = "chrome-extension://<id>"
+ALLOWED_ORIGINS = ""
+
+# Créer avec : npx wrangler kv namespace create AVISCLAIR_KV
+[[kv_namespaces]]
+binding = "AVISCLAIR_KV"
+id = "REMPLACER_PAR_L_ID_DU_NAMESPACE"
+
+# 10 requêtes par minute et par IP
+[[ratelimits]]
+name = "IP_LIMITER"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+[observability]
+enabled = true

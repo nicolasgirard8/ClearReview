@@ -1,0 +1,3 @@
+# Copier en .dev.vars pour `pnpm dev`. Ne jamais commiter .dev.vars.
+ANTHROPIC_API_KEY=
+# PROVIDER=fake   # pour développer sans clé
